@@ -12,12 +12,12 @@ def build_submission(frame: pd.DataFrame, prediction: pd.Series, output: str | P
     result = pd.DataFrame(
         {
             "chat_id": frame["chat_id"].astype(str).to_numpy(),
-            "target": prediction.astype(str).to_numpy(),
+            "target_price": prediction.astype(str).to_numpy(),
         }
     )
     if result.chat_id.duplicated().any():
         raise ValueError("chat_id must be unique")
-    if (result.target == "").any():
+    if (result.target_price == "").any():
         raise ValueError("Empty predictions are not allowed")
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(output, index=False)
