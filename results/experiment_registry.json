@@ -5,6 +5,7 @@
   {"experiment_id": "intermediate_2", "description": "Intermediate result", "split": "unknown", "metric": 0.8672, "evidence": "project brief", "status": "REPORTED"},
   {"experiment_id": "v10_leaderboard", "description": "V10 best reported solution", "split": "leaderboard", "metric": 0.89262, "evidence": "project brief", "status": "REPORTED"},
   {"experiment_id": "v19_leaderboard", "description": "V19 Family Vote", "split": "leaderboard", "metric": 0.88096, "evidence": "project brief", "status": "REPORTED"},
+  {"experiment_id": "v10_manual_services_attempt", "description": "V10 with six manual Services changes", "split": "leaderboard", "metric": 0.89163, "evidence": "project brief", "status": "REPORTED_FAILED"},
   {"experiment_id": "v20", "description": "Conservative selection", "split": "validation", "metric": null, "evidence": "selection.json and answer comparison", "status": "VERIFIED"},
   {"experiment_id": "v21", "description": "Hard-negative cross-encoder", "split": "validation", "metric": null, "evidence": "summary.json and answer comparison", "status": "VERIFIED"}
 ]
