@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pandas as pd
-import matplotlib.pyplot as plt
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +29,7 @@ def main() -> None:
     ax.figure.tight_layout()
     ax.figure.savefig(OUT / "experiment_macro_f1.png", dpi=160)
     ax.figure.savefig(OUT / "experiment_macro_f1.svg")
-    plt.close(ax.figure)
+    ax.figure.clear()
 
     vertical = pd.DataFrame(
         {"vertical": ["Goods", "Realty", "Services", "Transport"], "f1": [0.93671, 0.90323, 0.74725, 0.93733]}
