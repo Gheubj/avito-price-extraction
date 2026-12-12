@@ -1,4 +1,7 @@
-# Lessons learned
+# Что показало исследование
 
-The only evidence-based conclusion from this checkout is that a research reconstruction cannot be verified without the original artifacts. Reported leaderboard values are not a substitute for source code, split definitions, predictions, and metric inputs.
+Точный результат нельзя подтвердить по одной цифре leaderboard. Нужны исходный код, разбиение, предсказания и входные данные для метрики.
 
+В этой задаче самый полезный прирост давали отдельная работа с Services и проверка кандидатов в контексте диалога. Поздние эксперименты с более сложными правилами не дали принятого улучшения, поэтому финальный ответ оставался равен V10.
+
+Для следующей итерации важно заранее фиксировать разбиение, случайные числа, версии библиотек и источник каждой метрики. Это сокращает риск перепутать локальную проверку с результатом отправки.

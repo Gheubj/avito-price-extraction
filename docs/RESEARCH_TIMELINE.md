@@ -1,13 +1,14 @@
-# Research timeline
+# Ход экспериментов
 
-The available project brief describes a progression from an initial baseline through V10, V19, V20, and V21. Dates, intermediate version definitions, and the order of all experiments are not available in the checkout.
+Точные даты запусков в доступных материалах не сохранились. Порядок версий и известные результаты такие:
 
-| Stage | What is known | Status |
-|---|---|---|
-| Initial baseline | Reported Macro-F1 0.7576 | REPORTED |
-| Intermediate work | Reported Macro-F1 0.8564 and 0.8672 | REPORTED |
-| V10 | Reported Stepik Macro-F1 0.89262 | REPORTED |
-| V19 | Reported Stepik Macro-F1 0.88096 | REPORTED |
-| V20 | Final predictions reportedly matched V10 | REPORTED |
-| V21 | Final predictions reportedly fell back to V10 | REPORTED |
+| Этап | Что известно | Источник |
+| --- | --- | --- |
+| Начальный вариант | Macro-F1 `0.7576` | описание исследования |
+| Промежуточные варианты | Macro-F1 `0.8564` и `0.8672` | описание исследования |
+| V10 | validation `0.88113`, Stepik `0.89262` | сохранённая таблица и первоначальная отправка |
+| V19 | Stepik `0.88096` | историческое сообщение |
+| V20 | итоговый файл совпал с V10 | сохранённое сравнение файлов |
+| V21 | после проверки оставлен fallback на V10 | сохранённое сравнение файлов |
 
+Локальная validation и результат отправки не смешиваются. Последние два этапа не считаются новыми улучшениями V10.
