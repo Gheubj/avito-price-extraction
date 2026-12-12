@@ -1,35 +1,26 @@
-# Final report
+# Итоги исследования
 
-## Status
+Репозиторий содержит код утилит, тесты, агрегированные результаты и исходный V10 notebook. Закрытые датасеты, диалоги, predictions и веса не публикуются.
 
-`CONDITIONAL GO - HISTORICAL RESULTS VERIFIED, FULL RETRAIN NOT RUN`
+## Решение
 
-## Findings
+Настоящий V10 был двухэтапным решением для Services: detector работал на уровне всего диалога, а verifier оценивал найденные ценовые кандидаты. В финальном объединении использовались оценки V7 и V9, результаты detector, отдельной Services-модели и признаки кандидатов. Для Goods, Transport и Realty сохранялись предсказания предыдущего решения.
 
-The supplied bundle contains the original V10 notebook, 25 notebooks in total, saved result archives, predictions, logs, screenshots, and private datasets. The manifest hashes match the extracted files. Saved validation metrics and fallback equality were checked without modifying the source artifacts.
+Утилиты в `src/` не воспроизводят обучение V10. Они нужны для проверки отдельных частей логики и для небольших CPU-тестов.
 
-## Reconstructed V10
+## Метрики
 
-Partially reconstructed from the original notebook and saved V10 results. The pipeline is documented in `docs/V10_RECONSTRUCTION.md`. Full retraining was not run.
+- V10 validation Macro-F1: `0.88113`.
+- Первоначальная отправка на Stepik: `0.89262`. Отдельного экспорта leaderboard нет.
+- Исторический результат V19: `0.88096`.
 
-## Publication readiness
+## Проверки
 
-The repository is suitable for a private or documentation-only review. It is not ready for public release of data, predictions, screenshots, logs, or weights. Publication rights for the competition materials remain unconfirmed.
+- pytest: 11 тестов.
+- Ruff: успешно.
+- CI: GitHub Actions запускает pytest и Ruff на Python 3.11.
+- Полное обучение не выполнялось.
 
-## Implementation
+## Ограничения
 
-The repository now includes a lightweight package for candidate extraction, exact-span Macro-F1, threshold calibration, V10-style score policy, and submission validation. The original V10 notebook is preserved unchanged under `notebooks/legacy`. A separate reproduction notebook, EDA notebook, aggregate-result plotting script, configuration, and GitHub Actions workflow are included.
-
-## Checks
-
-- 10 pytest test functions were added.
-- 6 core CPU smoke assertions passed directly.
-- Python compilation passed for `src`, `tests`, and `scripts`.
-- Two notebooks passed JSON validation.
-- Aggregate PNG and SVG plots were generated.
-- Manifest hashes and secret scans passed.
-- GitHub Actions was not run remotely because GitHub authentication is invalid.
-
-## GitHub status
-
-Local Git initialization was blocked because the pre-existing `.git` directory is read-only and empty. GitHub repository creation was blocked because the configured `gh` token is invalid. No remote repository was created and no files were uploaded.
+Для полного запуска V10 нужны исходные данные, приватные кеши, GPU и конкретная среда исходного ноутбука. В репозитории этого нет. Поэтому релиз подходит для чтения метода, проверки малых функций и просмотра подтверждённых агрегированных результатов, но не является полностью воспроизводимым обучающим проектом.

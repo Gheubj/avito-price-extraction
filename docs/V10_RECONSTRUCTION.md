@@ -1,8 +1,8 @@
-# V10 reconstruction
+# Как устроен V10
 
 ## Evidence
 
-The source notebook is `notebooks/avito_10_two_stage_kaggle.ipynb`, SHA256 `404981736cccd1378683f457abde7590689d9ee57f5b6d24b8d611afb5a6da06`. Its documented model is `ai-forever/ruRoberta-large`.
+The source notebook is `notebooks/legacy/avito_10_two_stage_kaggle.ipynb`, SHA256 `404981736cccd1378683f457abde7590689d9ee57f5b6d24b8d611afb5a6da06`. Its documented model is `ai-forever/ruRoberta-large`.
 
 The notebook uses a fixed train split with `random_state=42`, a calibration split, a validation split, and a test split. It loads V7 predictions and V9 Services candidate scores. It extracts price spans, trains a chat-level detector, then trains a candidate verifier in general and Services stages. Candidate scores are normalized on calibration data, combined with V7/V9 and QA features, and passed to logistic or alternative meta-models. Thresholds are chosen with nested calibration cross-fitting. Validation is used for diagnostics, not selection.
 
@@ -25,4 +25,3 @@ This is a local validation result, not a leaderboard score. The reported Stepik 
 ## Replay and retraining
 
 The result archive contains saved predictions and can support a private replay comparison. It does not by itself make a fresh training run reproducible without the private input files, model downloads, GPU resources, and compatible dependencies. No full retraining was run during this audit.
-
