@@ -1,6 +1,11 @@
-# Methodology
+# Методика
 
-The brief identifies candidate extraction, transformer models, calibration, threshold selection, ensembles, hard-negative mining, and fallback strategies as parts of the historical study. It does not include executable code or experiment records from which the exact V10 pipeline can be reconstructed.
+Исходная задача требовала найти точный фрагмент с максимальной ценой покупателя в диалоге. Вариант `NONE` использовался, если цена отсутствовала или модель не принимала ни одного кандидата.
 
-This repository therefore does not claim to implement V10. A future reconstruction must preserve the distinction between historical prediction replay and fresh training and inference.
+В V10 сначала обучался detector на полном диалоге. Затем candidate verifier оценивал ценовые фрагменты с контекстом соседних сообщений. Для Services использовалась отдельная стадия обучения и hard-negative mining. После этого оценки новых моделей объединялись с сохранёнными сигналами V7 и V9. Порог и правило выбора настраивались на calibration split.
 
+Оригинальный notebook содержит детали подготовки данных, обучения, калибровки и формирования answer.csv. Он сохранён без изменений в `notebooks/legacy/avito_10_two_stage_kaggle.ipynb`.
+
+Код в `src/` намеренно меньше исходного pipeline. Регулярное выражение кандидатов покрывает распространённые форматы цен, но не все варианты из V10. Это тестируемый CPU-слой, а не самостоятельная модель.
+
+Метрика сравнивает exact spans. Для каждой вертикали считается F1 по точным совпадениям цены, затем берётся среднее по вертикалям. Submission формируется в порядке строк входного frame, а `chat_id` проверяется на уникальность.
