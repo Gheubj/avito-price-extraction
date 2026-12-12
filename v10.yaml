@@ -1,6 +1,0 @@
-model: ai-forever/ruRoberta-large
-seed: 42
-device: cuda
-save_checkpoint: false
-source_notebook: notebooks/legacy/avito_10_two_stage_kaggle.ipynb
-private_input_required: true
