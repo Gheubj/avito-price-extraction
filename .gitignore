@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+data/*
+!data/README.md
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.csv
+!results/experiment_registry.csv
+*.log
+.env
