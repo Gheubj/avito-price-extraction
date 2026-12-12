@@ -1,37 +1,64 @@
-# Avito Price Extraction
+# Извлечение цены из диалогов Avito
 
-This repository contains a documentation-first reconstruction of an Avito price extraction study. The original notebooks and private result archives were audited locally, but private data and predictions are not included here.
+В задаче нужно было найти в диалоге максимальную цену, которую готов заплатить покупатель. Ответом был точный фрагмент текста, например `15 000 руб`, либо `NONE`, если подходящей цены нет. Качество считалось как Macro-F1 по четырём вертикалям: Goods, Transport, Realty и Services.
 
-The V10 notebook and result archive are available in the supplied private bundle. The code path and saved validation artifacts support a partial reconstruction. The reported Stepik leaderboard score is not present in the bundle and remains a reported historical value.
+## Что было сделано
 
-## Current status
+В исходном исследовании я сравнивал несколько вариантов извлечения цен и выбора кандидата. Финальный V10 менял только Services, а предсказания для остальных вертикалей оставлял из предыдущего решения.
 
-**CONDITIONAL GO - HISTORICAL RESULTS VERIFIED, FULL RETRAIN NOT RUN**
+Архитектура настоящего V10 по исходному ноутбуку состоит из двух этапов:
 
-The saved V10 validation result is Macro-F1 0.88113. The Stepik value 0.89262 and the V19 value 0.88096 are historical leaderboard reports without an independent leaderboard export in the bundle.
+1. чатовый detector определяет, есть ли в диалоге предложение цены покупателя;
+2. candidate verifier оценивает найденные ценовые фрагменты.
 
-See [the artifact inventory](docs/ARTIFACT_INVENTORY.md), [the V10 reconstruction](docs/V10_RECONSTRUCTION.md), [the final report](docs/FINAL_REPORT.md), and [the release checklist](docs/RELEASE_CHECKLIST.md).
+Для Services verifier дообучался отдельно. Затем его оценки объединялись с признаками V7 и V9, оценкой detector и простыми признаками кандидата. На калибровочной части подбирались порог и правило выбора. Validation не использовалась для выбора модели. Обучение требовало GPU, исходных данных, закрытых кешей и нескольких моделей ruRoBERTa.
 
-## Local checks
+Ноутбук с этим алгоритмом сохранён без изменений в `notebooks/legacy/avito_10_two_stage_kaggle.ipynb`. Код в `src/` не является полной заменой V10. Это небольшие проверяемые утилиты для работы с кандидатами, метрикой, порогом и submission.
 
-The package has ten pytest test functions covering candidate extraction, `NONE`, metrics, threshold selection, policy fallback, submission validation, and a CPU smoke path. The current environment lacks a working pytest installation, so the six core smoke assertions and Python compilation were run directly. GitHub Actions installs the development dependencies before running pytest and Ruff.
+## Результаты
 
-Graphs generated from confirmed aggregate results are in [results/figures](results/figures). The original V10 notebook is preserved under `notebooks/legacy` and is not executed by CI.
+| Вариант | Validation Macro-F1 | Stepik | Статус |
+| --- | ---: | ---: | --- |
+| V10 | 0.88113 | 0.89262 | validation сохранена, Stepik получен в первоначальной отправке |
+| V19 | нет отдельного validation в релизе | 0.88096 | исторический результат |
 
-## Problem
+Значение Stepik `0.89262` не подтверждено отдельным экспортом leaderboard, поэтому оно приведено как результат первоначальной отправки, а не как повторно проверенная метрика.
 
-The competition task was to extract the maximum price a buyer was willing to pay from a marketplace conversation. The output was an exact text span containing the price, or `NONE` when no suitable price was present. The reported evaluation used Macro-F1 across Goods, Realty, Services, and Transport.
+По сохранённому анализу V10 F1 по вертикалям равен: Goods `0.93671`, Realty `0.90323`, Services `0.74725`, Transport `0.93733`. Services остаётся самой сложной частью задачи.
 
-## Repository policy
+## Что пробовалось
 
-Competition data, user conversations, submissions, credentials, and model weights must not be added until their publication rights are confirmed. The repository currently contains documentation only.
+- исходный V7 baseline с готовыми предсказаниями;
+- отдельный verifier для ценовых кандидатов;
+- detector на уровне диалога;
+- специальное дообучение для Services;
+- объединение оценок V7, V9 и новых моделей;
+- правила с порогом, ограничением кандидата из V7 и двухэтапным выбором.
 
-## Planned reconstruction
+Кандидатный verifier и detector дали основу V10. Простое добавление новых сигналов не гарантировало улучшения, поэтому в исходном ноутбуке сохранялись альтернативы и выбиралось правило на калибровочной части. Некоторые поздние версии использовали тот же fallback и оказались побайтно равны V10. Новое обучение в этом репозитории не запускается.
 
-When the original materials are available, the reconstruction should document data validation, preprocessing, candidate extraction, model training, calibration, threshold selection, inference, and submission generation. Historical prediction replay must remain separate from model training and inference.
+## Структура
 
-## Author and license
+- `src/avito_price_extraction` содержит небольшие утилиты, а не полный обучающий pipeline V10.
+- `tests` проверяет кандидаты, метрику, калибровку, выбор лучшего кандидата и порядок строк submission.
+- `notebooks/legacy` содержит исходный V10 notebook.
+- `notebooks/01_aggregate_results.ipynb` показывает доступные агрегированные результаты.
+- `notebooks/03_v10_code_map.ipynb` связывает этапы оригинального V10 с исходным notebook и сохранёнными результатами.
+- `results` содержит только агрегированные таблицы и графики.
+- `docs` оставляет методологию, ограничения и краткое описание экспериментов без закрытых данных.
 
-Author: Nazar Leshchenko.
+## Запуск проверок
 
-No license is applied yet because the ownership and publication status of the source materials have not been established.
+```bash
+python -m pip install -e ".[dev]"
+pytest -q
+ruff check src tests scripts
+```
+
+Полное обучение не входит в автоматические проверки. Для него нужны исходные приватные данные и кеши из первоначального исследования. Они не включены в Git.
+
+## Ограничения и публикация
+
+Репозиторий содержит восстановленный код, исходный notebook и проверяемые малые утилиты, но не содержит датасетов, диалогов, предсказаний, весов или закрытых архивов. Поэтому его нельзя считать полностью воспроизводимым без исходной среды и материалов исследования. Права на публикацию исходных конкурсных материалов нужно подтвердить отдельно.
+
+Английская краткая версия находится в [README.en.md](README.en.md).
