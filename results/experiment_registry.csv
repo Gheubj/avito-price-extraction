@@ -5,5 +5,6 @@ intermediate_1,Intermediate result,unknown,0.8564,project brief,REPORTED
 intermediate_2,Intermediate result,unknown,0.8672,project brief,REPORTED
 v10_leaderboard,V10 best reported solution,leaderboard,0.89262,project brief,REPORTED
 v19_leaderboard,V19 Family Vote,leaderboard,0.88096,project brief,REPORTED
+v10_manual_services_attempt,V10 with six manual Services changes,leaderboard,0.89163,project brief,REPORTED_FAILED
 v20,Conservative selection,validation,,selection.json and answer comparison,VERIFIED
 v21,Hard-negative cross-encoder,validation,,summary.json and answer comparison,VERIFIED
