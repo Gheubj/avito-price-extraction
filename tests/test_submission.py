@@ -1,8 +1,7 @@
 import pandas as pd
 import pytest
 
-from avito_price_extraction.submission import build_submission
-from scripts.validate_submission import validate_submission
+from avito_price_extraction.submission import build_submission, validate_submission
 
 
 def test_submission_schema(tmp_path) -> None:
