@@ -6,7 +6,7 @@ from avito_price_extraction.evaluation import macro_f1, price_f1
 def test_price_f1_exact_span() -> None:
     target = pd.Series(["10 000 руб", "NONE", "5 000 руб"])
     prediction = pd.Series(["10 000 руб", "5 000 руб", "NONE"])
-    assert price_f1(target, prediction) == 2 / 3
+    assert price_f1(target, prediction) == 0.5
 
 
 def test_macro_f1_by_vertical() -> None:
