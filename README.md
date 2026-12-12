@@ -26,6 +26,10 @@
 
 По сохранённому анализу V10 F1 по вертикалям равен: Goods `0.93671`, Realty `0.90323`, Services `0.74725`, Transport `0.93733`. Services остаётся самой сложной частью задачи.
 
+![Сравнение Macro-F1 по этапам](results/figures/experiment_macro_f1.png)
+
+![V10 по вертикалям](results/figures/v10_validation_by_vertical.png)
+
 ## Что пробовалось
 
 - исходный V7 baseline с готовыми предсказаниями;
