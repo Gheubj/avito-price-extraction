@@ -1,13 +1,9 @@
-# Release checklist
+# Состояние релиза
 
-- [x] Recover the original notebooks and scripts from the supplied bundle.
-- [x] Record artifact paths, sizes, hashes, and provenance.
-- [ ] Verify competition rules and data publication rights.
-- [ ] Reconstruct V10 without changing its semantics.
-- [x] Separate replay from training and inference in the documentation.
-- [x] Run saved-result integrity checks.
-- [ ] Add only verified metrics and clearly label historical reports.
-- [ ] Review secrets, private data, model licenses, and third-party code.
-- [ ] Keep any GitHub repository private until separately approved.
-
-Current decision: `NO-GO - CRITICAL ARTIFACTS MISSING`.
+- Исходный V10 notebook сохранён без изменений.
+- В Git нет датасетов, диалогов, закрытых predictions, весов и архивов исследования.
+- Validation V10 и исторический Stepik результат разделены в README.
+- Малые функции и CPU-путь покрыты pytest.
+- GitHub Actions запускает pytest и Ruff.
+- Полное обучение не выполнялось.
+- Права на публикацию конкурсных материалов нужно подтвердить отдельно.
