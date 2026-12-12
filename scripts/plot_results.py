@@ -41,7 +41,7 @@ def main() -> None:
     ax.figure.tight_layout()
     ax.figure.savefig(OUT / "v10_validation_by_vertical.png", dpi=160)
     ax.figure.savefig(OUT / "v10_validation_by_vertical.svg")
-    plt.close(ax.figure)
+    ax.figure.clear()
 
 
 if __name__ == "__main__":
