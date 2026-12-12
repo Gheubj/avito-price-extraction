@@ -1,9 +1,8 @@
-# Known limitations
+# Ограничения
 
-- The historical V10 implementation is missing.
-- No result in this checkout is independently measured.
-- No data, predictions, checkpoints, or competition rules are available for a publication review.
-- V19, V20, and V21 cannot be audited beyond the claims in the project brief.
-- No leakage, licensing, or submission-format check could be completed.
-- The refactored package exposes the deterministic and evaluation parts of V10; the GPU transformer training remains in the preserved historical notebook because its private inputs and runtime are unavailable.
-- GitHub publication and remote CI require a fresh GitHub login.
+- Полное обучение V10 не запускалось: для него нужны закрытые данные, кеши, GPU и исходная среда.
+- Результаты в репозитории разделены по источнику. Validation V10 подтверждена сохранённой таблицей, а Stepik `0.89262` остаётся результатом первоначальной отправки без отдельного экспорта.
+- V19, V20 и V21 проверялись только по доступным сохранённым итогам.
+- Нельзя проверить утечку данных, правила соревнования и права на распространение без исходных материалов.
+- Код в `src/` проверяет детерминированные части решения, но не заменяет обучение transformer-моделей из исходного notebook.
+- Оригинальный notebook сохранён без изменений.
