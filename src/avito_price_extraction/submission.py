@@ -4,12 +4,17 @@ import pandas as pd
 
 
 def build_submission(frame: pd.DataFrame, prediction: pd.Series, output: str | Path) -> pd.DataFrame:
-    """Проверяет порядок chat_id и сохраняет две колонки submission."""
+    """Проверяет строки входного файла и сохраняет submission."""
     if "chat_id" not in frame:
         raise ValueError("Input must contain chat_id")
     if len(frame) != len(prediction):
         raise ValueError("Prediction length does not match input")
-    result = pd.DataFrame({"chat_id": frame["chat_id"].astype(str), "target": prediction.astype(str)})
+    result = pd.DataFrame(
+        {
+            "chat_id": frame["chat_id"].astype(str).to_numpy(),
+            "target": prediction.astype(str).to_numpy(),
+        }
+    )
     if result.chat_id.duplicated().any():
         raise ValueError("chat_id must be unique")
     if (result.target == "").any():
