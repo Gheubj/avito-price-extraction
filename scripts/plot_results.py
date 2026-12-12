@@ -1,7 +1,7 @@
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
+import matplotlib.pyplot as plt
 
 
 ROOT = Path(__file__).resolve().parents[1]
