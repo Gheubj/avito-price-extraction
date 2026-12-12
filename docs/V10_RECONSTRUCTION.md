@@ -1,27 +1,37 @@
-# Как устроен V10
+# Как устроен оригинальный V10
 
-## Evidence
+Исходный notebook находится в `notebooks/legacy/avito_10_two_stage_kaggle.ipynb` и сохранён без изменений. Его SHA256: `404981736cccd1378683f457abde7590689d9ee57f5b6d24b8d611afb5a6da06`. В notebook указана модель `ai-forever/ruRoberta-large`.
 
-The source notebook is `notebooks/legacy/avito_10_two_stage_kaggle.ipynb`, SHA256 `404981736cccd1378683f457abde7590689d9ee57f5b6d24b8d611afb5a6da06`. Its documented model is `ai-forever/ruRoberta-large`.
+## Разбиение и случайные числа
 
-The notebook uses a fixed train split with `random_state=42`, a calibration split, a validation split, and a test split. It loads V7 predictions and V9 Services candidate scores. It extracts price spans, trains a chat-level detector, then trains a candidate verifier in general and Services stages. Candidate scores are normalized on calibration data, combined with V7/V9 and QA features, and passed to logistic or alternative meta-models. Thresholds are chosen with nested calibration cross-fitting. Validation is used for diagnostics, not selection.
+`random_state=42` используется в `train_test_split` для фиксированного разделения обучающих строк на fit и calibration. Это параметр разбиения данных.
 
-Only Services is intended to change in the final V10 output. The saved summary records `logistic` as the selected method, while the `two_stage` candidate has a higher saved validation score. This difference is important: the selection policy is based on calibration cross-fitting, not on the validation maximum.
+`SEED=321` задаёт случайные состояния Python, NumPy и PyTorch перед обучением. Это параметр инициализации обучения. Его нельзя считать заменой `random_state=42`.
 
-## Saved validation result
+Валидационная и тестовая части отделены от обучения. Validation нужна для диагностики, а не для выбора правила.
 
-The saved `validation_metrics.csv` gives the selected logistic method:
+## Этапы решения
 
-| Vertical | F1 |
-|---|---:|
+1. Из диалогов выделяются сообщения покупателя и возможные ценовые фрагменты. Используется несколько регулярных выражений, включая числа, сокращения, диапазоны и денежный сленг.
+2. Detector получает весь диалог и оценивает, есть ли предложение цены покупателя.
+3. Candidate verifier получает вертикаль, сам фрагмент и контекст соседних сообщений.
+4. Общая модель verifier сначала дообучается на всех вертикалях. Для Services запускается отдельная стадия с трудными отрицательными примерами.
+5. Оценки новой модели объединяются с сохранёнными оценками V7 и V9, совпадением с предыдущим кандидатом, оценками detector и простыми признаками фрагмента.
+6. На calibration подбираются параметры объединения и порог. Для сравнения вариантов используется вложенное разбиение calibration, а validation остаётся диагностической.
+7. В финальном ответе изменяется только Services. Для остальных вертикалей сохраняются предсказания предыдущего решения.
+
+## Результат
+
+| Вертикаль | F1 |
+| --- | ---: |
 | Goods | 0.93671 |
 | Realty | 0.90323 |
 | Services | 0.74725 |
 | Transport | 0.93733 |
 | Macro-F1 | 0.88113 |
 
-This is a local validation result, not a leaderboard score. The reported Stepik score 0.89262 is not independently verified by an exported leaderboard artifact.
+Это локальная validation, а не результат отправки. Stepik `0.89262` сохранён как исторический результат первоначальной отправки без отдельного экспорта leaderboard.
 
-## Replay and retraining
+## Что можно воспроизвести
 
-The result archive contains saved predictions and can support a private replay comparison. It does not by itself make a fresh training run reproducible without the private input files, model downloads, GPU resources, and compatible dependencies. No full retraining was run during this audit.
+Публичный код проверяет отдельные операции: поиск распространённых форматов цен, exact-span Macro-F1, подбор порога, выбор лучшего кандидата и порядок строк submission. Полный V10 требует закрытые входные файлы, кеши, GPU и совместимые версии моделей, поэтому не запускается в CI и не заменён упрощёнными функциями из `src/`.
